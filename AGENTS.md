@@ -32,8 +32,8 @@ Panda's public compose stacks, one directory each (`technitium`,
   config file's owner) and in the smoke test: change them together, or not at
   all. 24180 is Traefik's.
 - **Technitium is the DNS of Nexus and Pi.** Pi needs DNS to fetch a fix, so a
-  broken Technitium is hard to undo remotely. Nothing merges itself
-  (`renovate.json`); keep it that way.
+  broken Technitium is hard to undo remotely. No image update merges itself
+  (`renovate.json`); keep it that way. Only CI tooling does.
 - **infra-ansible's compose rules** ("Compose Stacks for infra-ansible"; CI
   checks them in `ci/check-compose.sh`): no top-level `name:`, no
   `container_name`, no `build:`, images pinned as `tag@sha256:digest`, a

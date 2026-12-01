@@ -134,9 +134,11 @@ and the old checkout of this repository the stacks ran from.
 
 Renovate ([`renovate.json`](renovate.json)) keeps every image pinned by tag
 and digest, and proposes each update as a pull request: one per stack, even
-when two stacks use the same image. **Nothing merges itself.** Technitium is
-the DNS of Nexus and Pi, and a broken update would also stop Pi from fetching
-the fix. Major updates wait for approval on the dependency dashboard.
+when two stacks use the same image. **No image update merges itself.**
+Technitium is the DNS of Nexus and Pi, and a broken update would also stop Pi
+from fetching the fix. Major updates wait for approval on the dependency
+dashboard. Only CI tooling (GitHub Actions, the lint tools) merges itself once
+the checks pass, major updates excepted: it cannot change Panda.
 
 wol-relay's image is rebuilt every week with the same tag, so expect a digest
 update for it most weeks.
