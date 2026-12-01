@@ -17,7 +17,7 @@ Panda's public compose stacks, one directory each (`technitium`,
 
 - **This repository is public.** No secrets, no `.env`, no per-host files in
   git. `.gitignore` covers the paths the inventory places; keep it that way.
-  Secrets are files infra-ansible writes from infra-private's vault.
+  Secrets are files infra-ansible writes from infra-ansible-private's vault.
 - **Names are Panda's data.** A stack's directory is its inventory name and
   its Compose project name, which names its volumes (`<stack>_<volume>`).
   Never rename a stack directory or a volume key: Technitium's DNS
