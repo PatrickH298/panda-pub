@@ -1,0 +1,14 @@
+services:
+  wol-relay:
+    image: ghcr.io/patrickh298/wol-relay:latest
+    restart: unless-stopped
+
+    network_mode: host
+
+    user: "${PUID:-1000}:${PGID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+    volumes:
+      - ./config.json:/etc/wol-relay/config.json:r
