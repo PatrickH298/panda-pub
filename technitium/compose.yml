@@ -1,0 +1,30 @@
+services:
+  technitium:
+    hostname: technitium
+    image: docker.io/technitium/dns-server:latest
+    ports:
+      - 53:53/udp
+      - 53:53/tcp
+    networks:
+      - traefik-technitium
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.technitium.rule=Host(`technitium.holderhub.net`)
+      - traefik.http.routers.technitium.entrypoints=websecure
+      - traefik.http.services.technitium.loadbalancer.server.port=5380
+      - traefik.docker.network=traefik-technitium
+    environment:
+      - DNS_SERVER_DOMAIN=technitium.holderhub.net
+      - DNS_SERVER_LOG_FOLDER_PATH=/var/log/technitium/dns
+    volumes:
+      - config:/etc/dns
+      - logs:/var/log/technitium/dns
+    restart: unless-stopped
+
+volumes:
+    config:
+    logs:
+
+networks:
+  traefik-technitium:
+    external: true
