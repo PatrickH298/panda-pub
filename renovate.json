@@ -1,0 +1,39 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Images are pinned by tag and digest; Renovate keeps both current. Nothing merges itself: every update is a pull request to review, one per stack, and major updates wait for approval on the dependency dashboard. A merged update reaches Panda at the next daily run or sync.",
+  "extends": [
+    "config:best-practices"
+  ],
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "labels": ["dependencies"],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "rebaseWhen": "behind-base-branch",
+  "automerge": false,
+  "pip_requirements": {
+    "enabled": false
+  },
+  "pip-compile": {
+    "managerFilePatterns": ["/^ci/requirements\\.txt$/"]
+  },
+  "packageRules": [
+    {
+      "description": "One pull request per stack: the stack's directory is in the branch name and the title, so updates to two stacks never share a pull request, even for the same image",
+      "matchManagers": ["docker-compose"],
+      "additionalBranchPrefix": "{{parentDir}}-",
+      "commitMessageSuffix": "({{parentDir}})"
+    },
+    {
+      "description": "Major updates are only proposed once approved on the dependency dashboard",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "CI-only tooling cannot affect Panda: one pull request for all of it",
+      "matchManagers": ["github-actions", "pip-compile"],
+      "groupName": "CI tooling"
+    }
+  ]
+}
