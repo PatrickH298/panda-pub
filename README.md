@@ -31,8 +31,8 @@ So, for every stack here:
 - **The stack's name is its Compose project's name**, which sets the
   volumes' names, `<stack>_<volume>`. Renaming the stack or a volume starts
   that volume empty.
-- **No secrets here, and no `.env`.** Secrets come from infra-ansible-private's
-  vault as files on Panda; `.gitignore` covers the paths the inventory places.
+- **No secrets here, and no `.env`.** Secrets come from infra-private's vault
+  as files on Panda; `.gitignore` covers the paths the inventory places.
 - **A merged change reaches Panda** at the next daily run (05:00
   America/New_York), or at once with `infra-run sync panda` on Pi.
 
@@ -62,7 +62,7 @@ So, for every stack here:
 ### wol-relay
 
 - **Its configuration** is private: targets, requesters and their tokens.
-  It is `vault_wol_relay_config` in infra-ansible-private
+  It is `vault_wol_relay_config` in infra-private
   (`inventory/host_vars/panda/vault.yml`), the whole `config.json` as a block,
   in the format of wol-relay's
   [`config.example.json`](https://github.com/PatrickH298/wol-relay/blob/main/config.example.json),
@@ -93,7 +93,7 @@ and starts the new one in its place, and the named volumes carry over. The
 steps are infra-ansible's README, "Taking over a host at home", with these
 before the first run:
 
-1. **The vault** (infra-ansible-private, `inventory/host_vars/panda/vault.yml`):
+1. **The vault** (infra-private, `inventory/host_vars/panda/vault.yml`):
    - `vault_wol_relay_config`: today's `config.json`, with any `token_file`
      or `token_env` requester changed to an inline `token`;
    - `vault_cloudflare_dns_token`: a Cloudflare token of Panda's own
