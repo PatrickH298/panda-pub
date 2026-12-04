@@ -149,6 +149,15 @@ GHCR and has no date: Renovate 42 and later would hold it back for good, under
 soon as it finds it instead. The image is rebuilt every week with the same
 tag, so expect a digest update for it most weeks.
 
+Renovate pushes its branches with git, not through GitHub's API
+(`platformCommit: disabled`). This repository's commit IDs are SHA-256.
+Renovate's API path reads them with a pattern made for 40-character IDs, finds
+no changed file, and creates no branch: every update would stay under *Other
+Branches* on the dependency dashboard and never become a pull request.
+Renovate's own commits lose GitHub's *Verified* mark; the squash merge onto
+`main` is still signed by GitHub. Remove the setting once Renovate reads
+SHA-256 IDs there.
+
 ## Adding a stack
 
 1. A directory with its `compose.yml` (or `compose.yaml`), following
