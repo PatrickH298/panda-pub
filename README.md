@@ -140,8 +140,14 @@ from fetching the fix. Major updates wait for approval on the dependency
 dashboard. Only CI tooling (GitHub Actions, the lint tools) merges itself once
 the checks pass, major updates excepted: it cannot change Panda.
 
-wol-relay's image is rebuilt every week with the same tag, so expect a digest
-update for it most weeks.
+Updates wait 3 days after their release, so a broken release is usually
+replaced before it reaches a pull request. Only Docker Hub tells Renovate when
+an image was published, so Technitium's updates wait. wol-relay's image is on
+GHCR and has no date: Renovate 42 and later would hold it back for good, under
+*Pending Status Checks* on the dependency dashboard, and
+`minimumReleaseAgeBehaviour: timestamp-optional` has Renovate propose it as
+soon as it finds it instead. The image is rebuilt every week with the same
+tag, so expect a digest update for it most weeks.
 
 ## Adding a stack
 
